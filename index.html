@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123c34">
+<title>The Christmas Secret Code Challenge</title>
+<style>
+:root{color-scheme:light;--green:#123c34;--gold:#d7ac60;--cream:#fff9eb}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 15%,#376b56 0,transparent 36%),radial-gradient(circle at 90% 80%,#244f46 0,transparent 40%),#102c29;font-family:Georgia,'Times New Roman',serif;color:#173b32;display:grid;place-items:center;padding:24px 14px}.card{width:min(100%,560px);background:var(--cream);border:5px double var(--gold);border-radius:22px;padding:clamp(22px,5vw,42px);box-shadow:0 20px 60px #061b18a8;text-align:center}.ornament{font-size:34px;margin-bottom:8px}h1{font-size:clamp(29px,6vw,42px);line-height:1.13;margin:0 0 14px;color:#174b3b}p.intro{font-family:system-ui,sans-serif;color:#52665b;font-size:15px;line-height:1.6;margin:0 0 24px}label{display:block;text-align:left;font-family:system-ui,sans-serif;font-weight:650;font-size:14px;margin-bottom:9px}input{width:100%;padding:15px;border:2px solid #a9b9aa;border-radius:11px;font:600 24px system-ui,sans-serif;text-align:center;letter-spacing:4px;background:white;color:#183a31}input:focus-visible,button:focus-visible{outline:3px solid #b78431;outline-offset:3px}button{margin-top:13px;width:100%;border:0;border-radius:11px;background:#a22c35;color:white;font:700 16px system-ui,sans-serif;padding:16px;cursor:pointer}button:hover{background:#84232b}.result{margin-top:25px;padding:21px 12px 5px;border-top:1px solid #dcccae}.result h2{font-size:23px;line-height:1.4;color:#16513e;margin:0 0 20px}.poem{white-space:pre-line;font-size:clamp(17px,3.5vw,20px);line-height:1.75;color:#263e35}.error{margin-top:15px;color:#9d2630;font:600 15px system-ui,sans-serif}.footer{margin-top:26px;color:#9a805b;font-size:22px;letter-spacing:10px}.hidden{display:none}@media(prefers-reduced-motion:no-preference){.result{animation:appear .35s ease-out}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
+</style>
+</head>
+<body>
+<main class="card">
+<div class="ornament" aria-hidden="true">🎄 ✨ 🎁</div>
+<h1>The Christmas Secret Code Challenge</h1>
+<p class="intro">You've solved the puzzle. Enter your secret code to reveal your next Christmas clue!</p>
+<form id="code-form">
+<label for="code">Your secret code</label>
+<input id="code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Enter code" autocomplete="off" required>
+<button type="submit">Unlock My Clue</button>
+</form>
+<div id="error" class="error hidden" role="alert">That code isn't quite right. Try again!</div>
+<section id="result" class="result hidden" aria-live="polite">
+<h2 id="greeting"></h2>
+<div id="poem" class="poem"></div>
+</section>
+<div class="footer" aria-hidden="true">❄ ❄ ❄</div>
+</main>
+<script>
+(()=>{
+'use strict';
+const clues={
+'74592':{name:'Amber',poem:`I am the smaller of two of us,
+We're both pretty big,
+But not too big for you to lift us,
+And you didn't even break a twig`},
+'568394':{name:'Dorian',poem:`I'm always present but never seen,
+Behind the world's most watched screen.
+Where tangled paths lead nowhere fast,
+Look beyond the stories being cast.`},
+'2764':{name:'Levi',poem:`A kingdom of the lost and small,
+Where coins and crumbs together fall.
+The place where missing things retreat,
+Beneath the throne of tired feet.`},
+'47685':{name:'Aaron',poem:`Once a doorway for a midnight guest,
+Now a place where ashes rest.
+I breathe without a single lung,
+And speak in sparks without a tongue.`},
+'83724':{name:'Dejah',poem:`Where monsters lived when Amber was young,
+And bedtime stories once were sung.
+You've grown too old to fear this place,
+But childhood shadows leave a trace.`},
+'2539':{name:'Alex',poem:`Two companions, rarely apart,
+Each with a sole but neither a heart.
+One travels left, the other right,
+Yet both return home every night.`},
+'926548':{name:'Alyssa',poem:`The past is captured, held in place,
+A frozen moment, a handsome boy's face.
+But what you seek is not the view,
+It's what the memory hides from you.`},
+'7956':{name:'Kyle',poem:`A chamber built for transformation,
+Where patience meets anticipation.
+What enters pale may leave as gold,
+But today's surprise is served cold.`}
+};
+const form=document.getElementById('code-form'),input=document.getElementById('code'),result=document.getElementById('result'),error=document.getElementById('error');
+form.addEventListener('submit',e=>{e.preventDefault();const match=Object.prototype.hasOwnProperty.call(clues,input.value.trim())?clues[input.value.trim()]:null;result.classList.toggle('hidden',!match);error.classList.toggle('hidden',!!match);if(match){document.getElementById('greeting').textContent=`${match.name}, great job solving the puzzle. Here is your next one:`;document.getElementById('poem').textContent=match.poem;}});
+input.addEventListener('input',()=>{error.classList.add('hidden');result.classList.add('hidden')});
+})();
+</script>
+</body>
+</html>
